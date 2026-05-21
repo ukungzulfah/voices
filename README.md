@@ -1,39 +1,66 @@
-# Supertonic TTS Voice Models
+# 🎙️ Voices — TTS Model Repository
 
-ONNX model files for [Supertonic-3](https://github.com/supertone-inc/supertonic) — on-device text-to-speech with 31 language support.
+Public repository for Text-to-Speech model files used by [Agent7](https://github.com/ukungzulfah/agent-ui).
 
-## Structure
+## Supertonic-3 TTS
+
+Local AI text-to-speech engine supporting **31 languages** including Indonesian.
+
+### Model Files (GitHub Release)
+
+The ONNX model files are too large for Git and are distributed via [GitHub Releases](https://github.com/ukungzulfah/voices/releases/tag/v1.0.0):
+
+| File | Size | Description |
+|---|---|---|
+| `duration_predictor.onnx` | 3.5 MB | Predicts speech duration per character |
+| `text_encoder.onnx` | 35 MB | Encodes text + style into embeddings |
+| `vector_estimator.onnx` | 245 MB | Denoising diffusion model (main model) |
+| `vocoder.onnx` | 97 MB | Converts latent to waveform |
+
+**Total: ~380 MB**
+
+### Download URL Pattern
+
+All files can be downloaded using this pattern:
+
+```
+https://github.com/ukungzulfah/voices/releases/download/v1.0.0/{filename}
+```
+
+For example:
+- `https://github.com/ukungzulfah/voices/releases/download/v1.0.0/vector_estimator.onnx`
+- `https://github.com/ukungzulfah/voices/releases/download/v1.0.0/vocoder.onnx`
+- `https://github.com/ukungzulfah/voices/releases/download/v1.0.0/text_encoder.onnx`
+- `https://github.com/ukungzulfah/voices/releases/download/v1.0.0/duration_predictor.onnx`
+
+### Repository Structure (in Git)
 
 ```
 supertonic/
+├── config.toml
 ├── onnx/
-│   ├── duration_predictor.onnx   (3.5 MB)
-│   ├── text_encoder.onnx          (35 MB)
-│   ├── vector_estimator.onnx      (245 MB) — Git LFS
-│   ├── vocoder.onnx               (97 MB)
-│   ├── tts.json                   (8 KB)
-│   └── unicode_indexer.json       (271 KB)
+│   ├── tts.json              # Model configuration
+│   └── unicode_indexer.json  # Unicode → index mapping
 └── voice_styles/
-    ├── M1.json — Male 1: Natural, conversational
-    ├── M2.json — Male 2: Warm, friendly
-    ├── M3.json — Male 3: Professional, clear
-    ├── M4.json — Male 4: Deep, authoritative
-    ├── M5.json — Male 5: Energetic, dynamic
-    ├── F1.json — Female 1: Natural, conversational
-    ├── F2.json — Female 2: Warm, friendly
-    ├── F3.json — Female 3: Professional, clear
-    ├── F4.json — Female 4: Soft, gentle
-    └── F5.json — Female 5: Energetic, dynamic
+    ├── M1.json ... M5.json   # Male voices
+    └── F1.json ... F5.json   # Female voices
 ```
 
-## Supported Languages
+### Supported Languages
 
 `en`, `ko`, `ja`, `ar`, `bg`, `cs`, `da`, `de`, `el`, `es`, `et`, `fi`, `fr`, `hi`, `hr`, `hu`, `id`, `it`, `lt`, `lv`, `nl`, `pl`, `pt`, `ro`, `ru`, `sk`, `sl`, `sv`, `tr`, `uk`, `vi`, `na`
 
-## Usage
+### Voice Styles
 
-These models are used by the [agent-ui](https://github.com/ukungzulfah/agent-ui) Electron app for local AI-powered text-to-speech.
-
-## License
-
-Supertonic-3 models are released under the Supertone Inc. license. See [supertone-inc/supertonic](https://github.com/supertone-inc/supertonic) for details.
+| ID | Gender | Description |
+|---|---|---|
+| M1 | Male | Natural, conversational |
+| M2 | Male | Warm, friendly |
+| M3 | Male | Professional, clear |
+| M4 | Male | Deep, authoritative |
+| M5 | Male | Energetic, dynamic |
+| F1 | Female | Natural, conversational |
+| F2 | Female | Warm, friendly |
+| F3 | Female | Professional, clear |
+| F4 | Female | Soft, gentle |
+| F5 | Female | Energetic, dynamic |
