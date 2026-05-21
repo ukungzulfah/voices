@@ -1,0 +1,29 @@
+# Supertonic TTS Models Download Configuration
+# Used by agent-ui to download voice models on first run
+REPO=ukungzulfah/voices
+BRANCH=main
+BASE_URL=https://raw.githubusercontent.com/${REPO}/${BRANCH}/supertonic
+
+# ONNX models (large files served via Git LFS)
+ONNX_FILES=(
+  "duration_predictor.onnx"
+  "text_encoder.onnx"
+  "vector_estimator.onnx"
+  "vocoder.onnx"
+  "tts.json"
+  "unicode_indexer.json"
+)
+
+# Voice style files
+VOICE_STYLE_FILES=(
+  "M1.json"
+  "M2.json"
+  "M3.json"
+  "M4.json"
+  "M5.json"
+  "F1.json"
+  "F2.json"
+  "F3.json"
+  "F4.json"
+  "F5.json"
+)
